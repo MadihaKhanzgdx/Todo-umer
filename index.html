@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Todos</title>
+  <link rel="stylesheet" href="style.css">
+
+<script type="module">
+  // Import Firebase core + database
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+  import { getDatabase, ref, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
+
+  // Firebase config
+const firebaseConfig = {
+  apiKey: "AIzaSyABavLr4jG7MuI53m3vc89dHjV9kzjmKG8",
+  authDomain: "umer-s-project-bff88.firebaseapp.com",
+  databaseURL: "https://umer-s-project-bff88-default-rtdb.firebaseio.com",
+  projectId: "umer-s-project-bff88",
+  storageBucket: "umer-s-project-bff88.firebasestorage.app",
+  messagingSenderId: "1066502148835",
+  appId: "1:1066502148835:web:51e78e196637cd004b2bd6",
+};
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Make Firebase tools globally accessible (optional)
+  window.db = db;
+  window.firebaseRef = ref;
+  window.firebasePush = push;
+  window.firebaseOnValue = onValue;
+  window.firebaseRemove = remove;
+  window.firebaseUpdate = update;
+</script>
+
+
+
+</head>
+<body>
+  <div class="app-bg">
+    <div class="wrap">
+      <header class="top">
+        <h1>My Todos</h1>
+        <p class="tag">Focus • Finish • Feel good</p>
+      </header>
+
+      <section class="card">
+        <form id="todoForm" class="input-row">
+          <input id="todoInput" type="text" placeholder="Add a new task..." autocomplete="off" />
+          <button type="submit" class="btn add">Add</button>
+        </form>
+
+        <div class="controls-row">
+          <div class="filters">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="active">Active</button>
+            <button class="filter" data-filter="completed">Completed</button>
+          </div>
+          <div>
+            <button id="clearCompleted" class="btn ghost">Clear Completed</button>
+            <button id="deleteAll" class="btn danger">Delete All</button>
+          </div>
+        </div>
+
+        <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+
+        <footer class="foot">
+          <span id="count">0 items</span>
+          <small class="hint">Tip: click item to toggle complete. Double-click to edit.</small>
+        </footer>
+      </section>
+
+      <footer class="credit">Made by Umer❤</footer>
+    </div>
+  </div>
+
+  <template id="todoTpl">
+    <li class="todo-item">
+      <label class="check">
+        <input type="checkbox" class="toggle">
+        <span class="dot"></span>
+      </label>
+      <div class="text" contenteditable="false"></div>
+      <div class="actions">
+        <button class="btn small edit" title="Edit">✏Edit</button>
+        <button class="btn small del" title="Delete">🗑Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
